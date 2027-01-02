@@ -1,0 +1,12 @@
+/* Pretend Bluetooth devices, run inside the page before it loads */
+export const Z = n => `0000000${n}-19ca-4651-86e5-fa29dcdd09d1`;
+export const MOCK = `(()=>{const u=x=>typeof x==='number'?x.toString(16):x;window.W=[];window.NEXT=null;
+class Ch extends EventTarget{constructor(id){super();this.id=id;this.properties={writeWithoutResponse:true}}async op(f){if(this.d.busy){window.CLASH=(window.CLASH||0)+1;throw new Error('GATT operation already in progress')}this.d.busy=1;await new Promise(r=>setTimeout(r,15));this.d.busy=0;f()}async startNotifications(){await this.op(()=>this.sub=1)}
+send(a){this.value=new DataView(new Uint8Array(a).buffer);this.dispatchEvent(new Event('characteristicvaluechanged'))}
+async writeValueWithResponse(b){await this.op(()=>0);W.push([performance.now(),this.id,[...b]])}async writeValueWithoutResponse(b){await this.op(()=>0);W.push([performance.now(),this.id,[...b]]);const v2=this.d.name.includes('V2');if(b.length===(v2?8:6)){this.hello=1;setTimeout(()=>this.d.ch['${Z(4)}'].send([82,105,100,101,79,110]),30)}}}
+window.mk=(name,sv)=>{const d=new EventTarget();d.name=name;d.ch={};for(const s in sv)for(const c of sv[s]){d.ch[c]=new Ch(c);d.ch[c].d=d}d.gatt={connected:true,connect:async()=>({getPrimaryService:async s=>{if(!sv[u(s)])throw new Error('no service');return{getCharacteristic:async c=>{if(!sv[u(s)].includes(u(c)))throw new Error('no char');return d.ch[u(c)]}}}})};return d};
+Object.defineProperty(navigator,'bluetooth',{value:{requestDevice:async o=>NEXT},configurable:true});
+window.kickr=()=>NEXT=window.K=mk('KICKR CORE',{'1826':['2ad2','2ad9'],'1818':['2a63']});window.watts=(w,c=90)=>{const q=new Uint8Array(8);new DataView(q.buffer).setInt16(2,w,true);K.ch['2a63'].send([...q]);if(window.T)T.live.cadence=c};
+window.FILES=[];const ob=URL.createObjectURL;URL.createObjectURL=b=>{FILES.push(b);return ob.call(URL,b)};HTMLAnchorElement.prototype.click=function(){if(this.download)window.SAVED=this.download;else HTMLElement.prototype.click.call(this)};window.OPENED=[];window.open=u=>{OPENED.push(u);return{}};
+navigator.canShare=()=>true;navigator.share=async o=>{window.SHARED=[o.files[0].name,o.files[0].type,o.files[0].size]}})()`;
+export const checker = () => { let bad = 0; return { ok: (t, c, x = '') => { if (!c) bad++; console.log((c ? 'ok   ' : 'FAIL ') + t + (x !== '' && !c ? '  got ' + JSON.stringify(x) : '')) }, end: () => process.exit(bad ? 1 : 0) } };
